@@ -39,6 +39,8 @@ pub struct TrayItems {
     clipboard: CheckMenuItem<Wry>,
     /// Yalnızca Windows'ta (asistan orada).
     assistant: Option<CheckMenuItem<Wry>>,
+    /// Yalnızca Windows'ta (bkz. fullscreen.rs).
+    fullscreen: Option<CheckMenuItem<Wry>>,
     toggle: MenuItem<Wry>,
 }
 
@@ -116,6 +118,18 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
     } else {
         None
     };
+    let fullscreen = if cfg!(windows) {
+        Some(CheckMenuItem::with_id(
+            app,
+            "fullscreen",
+            "Tam ekranda gizle",
+            true,
+            s.hide_in_fullscreen,
+            None::<&str>,
+        )?)
+    } else {
+        None
+    };
     let toggle = MenuItem::with_id(app, "toggle", "Adayı gizle", true, None::<&str>)?;
 
     let focus_refs: Vec<&dyn tauri::menu::IsMenuItem<Wry>> =
@@ -142,10 +156,19 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
         PredefinedMenuItem::separator(app)?,
         PredefinedMenuItem::separator(app)?,
     );
-    let mut entries: Vec<&dyn tauri::menu::IsMenuItem<Wry>> = vec![
-        &toggle, &locked, &edge_menu, &reset, &sep1, &focus_menu, &glass_menu, &tint, &sep2,
+    let mut entries: Vec<&dyn tauri::menu::IsMenuItem<Wry>> =
+        vec![&toggle, &locked, &edge_menu, &reset];
+    if let Some(f) = &fullscreen {
+        entries.push(f);
+    }
+    entries.extend([
+        &sep1 as &dyn tauri::menu::IsMenuItem<Wry>,
+        &focus_menu,
+        &glass_menu,
+        &tint,
+        &sep2,
         &claude,
-    ];
+    ]);
     if let Some(a) = &assistant {
         entries.push(a);
     }
@@ -171,6 +194,7 @@ pub fn setup(app: &AppHandle) -> tauri::Result<()> {
         locked,
         clipboard,
         assistant,
+        fullscreen,
         toggle,
     }))));
     Ok(())
@@ -188,6 +212,9 @@ fn handle(app: &AppHandle, id: &str) {
         "reset-position" => reset_position(app),
         "lock" => settings::update(app, |s| s.locked = !s.locked),
         "tint" => settings::update(app, |s| s.tint = !s.tint),
+        "fullscreen" => {
+            settings::update(app, |s| s.hide_in_fullscreen = !s.hide_in_fullscreen)
+        }
         "clipboard" => {
             let enable = !app.state::<settings::SettingsStore>().get().clipboard;
             settings::update(app, |s| s.clipboard = enable);
@@ -227,7 +254,7 @@ fn handle(app: &AppHandle, id: &str) {
 }
 
 /// Adanın ayar panelinden gelen işlem. Kimlikler tepsi menüsündekilerle
-/// aynıdır: `toggle`, `lock`, `reset-position`, `tint`, `clipboard`, `claude-hooks`, `assistant`, `autostart`,
+/// aynıdır: `toggle`, `lock`, `reset-position`, `tint`, `fullscreen`, `clipboard`, `claude-hooks`, `assistant`, `autostart`,
 /// `quit`, `focus-<dakika>`, `glass-<mod>`, `edge-<kenar>`.
 #[tauri::command]
 pub fn settings_action(app: AppHandle, id: String) {
@@ -237,6 +264,7 @@ pub fn settings_action(app: AppHandle, id: String) {
 fn toggle_window(app: &AppHandle) {
     let Some(window) = app.get_webview_window("main") else { return };
     let visible = window.is_visible().unwrap_or(true);
+    crate::fullscreen::forget();
     let _ = if visible { window.hide() } else { window.show() };
     if let Some(items) = &*app.state::<TrayState>().0.lock().unwrap() {
         let _ = items
@@ -273,6 +301,9 @@ pub fn sync(app: &AppHandle, s: &Settings) {
     let _ = items.clipboard.set_checked(s.clipboard);
     if let Some(a) = &items.assistant {
         let _ = a.set_checked(s.assistant);
+    }
+    if let Some(f) = &items.fullscreen {
+        let _ = f.set_checked(s.hide_in_fullscreen);
     }
 }
 

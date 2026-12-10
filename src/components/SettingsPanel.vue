@@ -17,6 +17,8 @@ defineProps<{
   claudeConnected: boolean;
   /** Asistan yalnızca Windows'ta. */
   hasAssistant: boolean;
+  /** Tam ekranda gizleme yalnızca Windows'ta (src-tauri/src/fullscreen.rs). */
+  isWindows: boolean;
 }>();
 
 const FOCUS_CHOICES = [15, 25, 30, 45, 60];
@@ -130,6 +132,15 @@ function act(id: string) {
       >
         <span>Pano geçmişi</span>
         <span class="switch" :class="{ on: settings.clipboard }" />
+      </button>
+      <button
+        v-if="isWindows"
+        class="switch-row"
+        title="Oyun ya da tam ekran video açıkken ada gizlenir"
+        @click="act('fullscreen')"
+      >
+        <span>Tam ekranda gizle</span>
+        <span class="switch" :class="{ on: settings.hideInFullscreen }" />
       </button>
       <button class="switch-row" @click="act('autostart')">
         <span>Oturum açılınca başlat</span>
