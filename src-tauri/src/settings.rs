@@ -73,6 +73,8 @@ pub struct Settings {
     /// Sağlayıcının modeli; yoksa backend'in varsayılanı (Ollama'da qwen3:8b).
     /// Sağlayıcı değişince sıfırlanır.
     pub assistant_model: Option<String>,
+    /// Tam ekran uygulamalarda (oyun, video) ada gizlensin mi? (Windows)
+    pub hide_in_fullscreen: bool,
 }
 
 impl Default for Settings {
@@ -90,6 +92,7 @@ impl Default for Settings {
             assistant: false,
             assistant_provider: "ollama".into(),
             assistant_model: None,
+            hide_in_fullscreen: true,
         }
     }
 }

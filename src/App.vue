@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { useGlass } from "./composables/useGlass";
 import { useSettings } from "./composables/useSettings";
 import Tile from "./components/Tile.vue";
@@ -62,12 +63,19 @@ const focusColor = computed(() =>
 );
 
 /** Açık adanın sekmeleri. Ayarlar sekme değil, dişliyle açılan ayrı sayfa. */
+
 type Tab = "main" | "assistant" | "today" | "controls" | "speed" | "clipboard" | "system" | "power";
+const IS_WINDOWS = navigator.userAgent.includes("Windows");
+
+// Tam ekran uygulama açılınca ada gizlenir (fullscreen.rs); geri geldiğinde
+// açık panel kalmasın.
+listen("fullscreen-hidden", () => island.collapse());
+
 /**
  * Asistan şimdilik yalnızca Windows'ta (backend orada başlatılıyor) ve
  * features.json'da "assistant": true ise derlemeye girer.
  */
-const HAS_ASSISTANT = __ASSISTANT__ && navigator.userAgent.includes("Windows");
+const HAS_ASSISTANT = __ASSISTANT__ && IS_WINDOWS;
 /**
  * Asistan isteğe bağlı (Faz 23): ayarlarda açılmadıkça sekmesi görünmez,
  * backend de başlatılmaz. Her bilgisayar yerel modeli kaldıramaz.
@@ -417,6 +425,7 @@ const islandStyle = computed(() => {
         :settings="settings"
         :claude-connected="claude.connected.value"
         :has-assistant="HAS_ASSISTANT"
+        :is-windows="IS_WINDOWS"
       />
       </div>
       </div>

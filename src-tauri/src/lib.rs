@@ -5,6 +5,7 @@ mod claude;
 mod clipboard;
 mod controls;
 mod display;
+mod fullscreen;
 mod glass;
 mod hooks;
 mod island;
@@ -115,6 +116,9 @@ pub fn run() {
 
             // Yerel asistan backend'i (Windows, .NET); ayarlarda açıksa.
             assistant::start_if_enabled(&handle);
+
+            // Tam ekran uygulamalarda (oyunlar) adayı gizle (Windows).
+            fullscreen::start_watcher(handle.clone());
 
             // Çalan müzik (Windows: SMTC).
             media::start_watcher(handle);

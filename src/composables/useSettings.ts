@@ -25,6 +25,8 @@ export interface Settings {
   assistantProvider: string;
   /** Sağlayıcının modeli; null: backend'in varsayılanı (Ollama'da qwen3:8b). */
   assistantModel: string | null;
+  /** Tam ekran uygulamalarda (oyun, video) ada gizlensin mi? (Windows) */
+  hideInFullscreen: boolean;
 }
 
 const DEFAULTS: Settings = {
@@ -39,6 +41,7 @@ const DEFAULTS: Settings = {
   assistant: false,
   assistantProvider: "ollama",
   assistantModel: null,
+  hideInFullscreen: true,
 };
 
 /**
