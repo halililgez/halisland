@@ -2,11 +2,11 @@
 
 Windows ve macOS için masaüstü **Dynamic Island**. Ekranın üst ortasında duran, üzerine gelince açılan cam görünümlü bir ada: saat, odak sayacı, Claude Code durumu ve çalan müzik.
 
-> Durum: v0.3.0, Windows. macOS desteği sürüyor. Fazlar için `docs/ILERLEME.md`.
+> Durum: v0.3.1, Windows. macOS desteği sürüyor. Fazlar için `docs/ILERLEME.md`.
 
 ## Özellikler
 
-- **Ada:** Şeffaf, her zaman üstte, görev çubuğunda görünmez. Üzerine gelince açılır, ayrılınca kapanır. Tutup sürükleyebilirsin.
+- **Ada:** Şeffaf, her zaman üstte, görev çubuğunda görünmez. Üzerine gelince açılır, ayrılınca kapanır. Tutup sürükleyebilirsin. Oyun ya da tam ekran video açıkken (Windows) ada kendiliğinden gizlenir, çıkınca geri gelir; ayarlardaki **Tam ekranda gizle** ile kapatılabilir.
 - **Gerçek cam (Windows):** Adanın arkasındaki masaüstü bulanık görünür. Windows 11'de Windows.UI.Composition ile oval kırpılmış bulanıklık, Windows 10'da acrylic. macOS'ta şimdilik koyu yarı saydam arka plan.
 - **Odak sayacı:** 25 dakikalık sayaç (başlat / duraklat / sıfırla). Çalışırken kompakt adada kalan süre görünür.
 - **Claude Code:** Claude çalışırken kutucuk turuncu parlar, onay beklerken sarıya döner. İş bitince mavi olur, sen adaya bakınca yeşile döner ve söner. Açık adada proje adı, son istemin, şu an ne yaptığı (komut çalıştırıyor, dosya düzenliyor...), neden beklediği ve değişen dosyalar görünür. **Terminale dön** düğmesi Claude'un çalıştığı pencereyi (Windows Terminal, VS Code, Claude masaüstü...) öne getirir.
@@ -19,7 +19,7 @@ Windows ve macOS için masaüstü **Dynamic Island**. Ekranın üst ortasında d
 - **Pano geçmişi (Windows):** Kopyaladığın metinler, bağlantılar ve görseller Pano sekmesinde birikir. Arama ve Metin / Bağlantı / Görsel filtreleri var. Satıra tıklayınca yeniden panoya kopyalanır. Öğeleri sabitleyebilir, silebilir ya da hepsini temizleyebilirsin. Geçmiş yalnızca bellekte tutulur, diske yazılmaz; uygulama kapanınca gider. Parola yöneticilerinin "izleme" dışı bıraktığı kopyalamalar alınmaz. Ayarlardan "Pano geçmişi" kapatılınca geçmiş silinir.
 - **Sistem:** İşlemci ve bellek halkaları, en çok bellek kullanan dört uygulama (aynı uygulamanın süreçleri tek satırda toplanır), sistem diskinin doluluğu, anlık indirme/yükleme hızı ve bilgisayarın açık kalma süresi. Ölçüm yalnızca sekme açıkken, iki saniyede bir yapılır.
 - **Güç:** Kilitle, uyku, oturumu kapat, yeniden başlat, kapat. Son üçü geri alınamadığı için önce sayfanın üstünde bir onay şeridi açar ("Bilgisayar kapatılsın mı?" [Vazgeç] [Kapat]); Esc ya da sekmeden çıkmak iptal eder.
-- **Ayarlar:** Adaya sağ tıkla, açık adadaki dişliye bas ya da görev çubuğundaki Halisland simgesine sağ tıkla (Windows 11 bu simgeyi `^` alanına saklayabilir): adayı gizle/göster, adanın yapışacağı kenar (yön tuşlarıyla üst / alt / sol / sağ; sağda ve solda ada dikey olur, hep ekranın içine doğru açılır), konumu sıfırla, odak süresi, cam efekti (buzlu / sade / kapalı), kapak rengi, Claude Code'u bağla, pano geçmişi, oturum açılınca başlat, çıkış. Adayı sürüklediğin yer hatırlanır.
+- **Ayarlar:** Adaya sağ tıkla, açık adadaki dişliye bas ya da görev çubuğundaki Halisland simgesine sağ tıkla (Windows 11 bu simgeyi `^` alanına saklayabilir): adayı gizle/göster, adanın yapışacağı kenar (yön tuşlarıyla üst / alt / sol / sağ; sağda ve solda ada dikey olur, hep ekranın içine doğru açılır), konumu sıfırla, odak süresi, cam efekti (buzlu / sade / kapalı), kapak rengi, tam ekranda gizle, Claude Code'u bağla, pano geçmişi, oturum açılınca başlat, çıkış. Adayı sürüklediğin yer hatırlanır.
 
 ## Kurulum (Windows)
 
@@ -28,8 +28,8 @@ Windows ve macOS için masaüstü **Dynamic Island**. Ekranın üst ortasında d
 Yeni sürüm çıkarmak için `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` ve `package.json` içindeki sürümü artır, sonra:
 
 ```bash
-git tag v0.3.0
-git push origin v0.3.0
+git tag v0.3.1
+git push origin v0.3.1
 ```
 
 GitHub Actions kurulum dosyasını derleyip **taslak** bir release oluşturur; GitHub'da kontrol edip yayınlarsın.

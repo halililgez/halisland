@@ -70,6 +70,7 @@ Bu dosya geliştirmenin nerede kaldığını tutar. Her oturum işe buradan baş
 | 28 | Üçüncü sürüm: v0.3.0, asistansız (`features.json` `"assistant": false`); hatırlatıcılar, yapılacak sayısı, yeni simge | ✅ yayınlandı |
 | 29 | Tam ekran uygulamalarda (oyun, video) adayı gizleme; ayarlardan kapatılabilir | ✅ PR #36 merge edildi |
 | 30 | Asistan sesi: Whisper.net ile bas-konuş (CPU/GPU ayarı), Piper ile Türkçe sesli cevap | ⏳ |
+| 31 | Sürüm v0.3.1, asistansız: tam ekranda gizleme (Faz 29) | 🔄 PR açık |
 
 ## Günlük
 
@@ -137,3 +138,4 @@ Bu dosya geliştirmenin nerede kaldığını tutar. Her oturum işe buradan baş
 - **2026-11-18 ~05:35:** PR #33 iki CI kontrolü yeşilken merge edildi, `v0.3.0` etiketi push edildi. `release.yml` "Asistan: false" ile çalıştı (.NET yayın adımı atlandı); `Halisland_0.3.0_x64-setup.exe` 1,8 MB (v0.2.0 ile aynı boyda, yani backend yok). Taslağa Türkçe notlar yazıldı (hatırlatıcılar, yapılacak sayısı, yeni simge, kurulum, SmartScreen, bilinen sınırlar: hatırlatıcı yalnızca uygulama açıkken çalar, asistan bu sürümde yok) ve Halil'in isteğiyle yayınlandı, "Latest" oldu: https://github.com/halililgez/halisland/releases/tag/v0.3.0. Kurulum dosyası yayından önce elle denenmedi.
 - **2026-12-10:** Halil oyunlarda adanın hep üstte kaldığını bildirdi (`alwaysOnTop`, tam ekran algılama yoktu). Faz 29 eklendi, ses fazı Faz 30'a kaydı. Halil'in seçimi: tam ekranda ada tamamen gizlensin. `fullscreen.rs` exclusive ve borderless tam ekranı öndeki pencerenin dikdörtgeniyle yakalar; yalnızca adanın monitöründe çalışır. Gizlenirken frontend'e `fullscreen-hidden` gider ve açık ada kapanır. `npm run build`, clippy ve testler temiz. Halil'in makinesinde kurulu v0.3.0 açık olduğu için (tek kopya) canlı deneme Halil'e kaldı.
 - **2026-12-11:** Halil dev sürümünü oyunla denedi, çalışıyor. PR #36 iki CI kontrolü yeşilken squash ile merge edildi. Sıradaki fikirler (Halil'e önerildi, karar verilmedi): ses/parlaklık OSD'si, tam ekrandayken önemli uyarılarda (hatırlatıcı, Claude onay bekliyor) adanın kısa görünmesi, kamera/mikrofon göstergesi, Bluetooth cihaz pili, bildirim aynası, dosya rafı, takvim.
+- **2026-12-11:** Faz 31: Halil'in isteğiyle v0.3.1 (hata düzeltme sürümü, asistansız). Büyük fikirler v0.4.0'a kaldı. Sürüm `package.json`, `package-lock.json`, `tauri.conf.json`, `Cargo.toml`, `Cargo.lock` ve `Halisland.Assistant.csproj`'da 0.3.1; README, hata şablonu ve `release.yml` yorumu güncellendi. Numara 30 ses fazına ayrıldığı için sürüm fazı 31.
